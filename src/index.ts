@@ -38,6 +38,16 @@ export type {
 export { ThemeProvider, useTheme } from './theme';
 export type { ThemeMode } from './theme/ThemeProvider';
 
+export { MultiTenantProvider, useMultiTenant, defaultTenant, tenantPresets } from './theme';
+export type {
+  TenantTheme,
+  TenantPalette,
+  TenantTypography,
+  TenantRadius,
+  TenantShadows,
+  MultiTenantProviderProps,
+} from './theme';
+
 /* ---- Utils ---- */
 export { cn } from './utils/cn';
 export { formatPrice, getDiscountPercentage, currencySymbols } from './utils/currency';
@@ -74,6 +84,9 @@ export type { RangeSliderProps } from './components/atoms/RangeSlider';
 export { CategoryBadge } from './components/atoms/CategoryBadge';
 export type { CategoryBadgeProps } from './components/atoms/CategoryBadge';
 
+export { StatusBadge } from './components/atoms/StatusBadge';
+export type { StatusBadgeProps, OrderStatus } from './components/atoms/StatusBadge';
+
 /* ---- Molecules ---- */
 export { Modal } from './components/molecules/Modal';
 export type { ModalProps } from './components/molecules/Modal';
@@ -99,6 +112,12 @@ export type { MarketplaceProductCardProps } from './components/molecules/Marketp
 export { MarketplaceServiceCard } from './components/molecules/MarketplaceServiceCard';
 export type { MarketplaceServiceCardProps } from './components/molecules/MarketplaceServiceCard';
 
+export { ConfirmationModal } from './components/molecules/ConfirmationModal';
+export type { ConfirmationModalProps, ConfirmationVariant } from './components/molecules/ConfirmationModal';
+
+export { FormField } from './components/molecules/FormField';
+export type { FormFieldProps } from './components/molecules/FormField';
+
 /* ---- Organisms ---- */
 export { Navbar } from './components/organisms/Navbar';
 export type { NavbarProps, NavItem as NavbarItem } from './components/organisms/Navbar';
@@ -120,6 +139,43 @@ export type { ReviewRatingSystemProps, Review, ReviewDistribution } from './comp
 
 export { VendorProfileBox } from './components/organisms/VendorProfileBox';
 export type { VendorProfileBoxProps, VendorProduct } from './components/organisms/VendorProfileBox';
+
+export { DataTable } from './components/organisms/DataTable';
+export type { DataTableColumn, DataTableAction, DataTableProps } from './components/organisms/DataTable';
+
+export { BarChart, LineChart, PieChart, StatCard } from './components/organisms/Chart';
+export type {
+  ChartDataPoint,
+  BarChartProps,
+  LineChartProps,
+  PieChartProps,
+  StatCardProps,
+} from './components/organisms/Chart';
+
+export { FileUploader } from './components/organisms/FileUploader';
+export type { FileUploaderProps, UploadedFile } from './components/organisms/FileUploader';
+
+export { ToastProvider, useToast } from './components/organisms/Toast';
+export type { ToastProviderProps, ToastData, ToastOptions, ToastVariant } from './components/organisms/Toast';
+
+export {
+  FadeIn,
+  SlideUp,
+  HoverScale,
+  PageTransition,
+  CartDrawer,
+  AnimatedGrid,
+  StaggerChildren,
+} from './components/organisms/Animations';
+export type {
+  FadeInProps,
+  SlideUpProps,
+  HoverScaleProps,
+  PageTransitionProps,
+  CartDrawerProps,
+  AnimatedGridProps,
+  StaggerChildrenProps,
+} from './components/organisms/Animations';
 
 /* ---- Templates ---- */
 export { HeroSection } from './templates/HeroSection';

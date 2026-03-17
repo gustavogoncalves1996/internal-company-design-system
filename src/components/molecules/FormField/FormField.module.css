@@ -1,0 +1,52 @@
+.field { display: flex; flex-direction: column; gap: 4px; }
+.fieldDisabled { opacity: .5; pointer-events: none; }
+
+/* Label */
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ds-color-text, #0f172a);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.asterisk { color: var(--ds-color-error, #dc2626); }
+
+/* Input wrapper for positioning status icon */
+.inputWrapper { position: relative; }
+.inputWrapper > :first-child { width: 100%; }
+
+/* Status icons */
+.statusIcon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ds-color-error, #dc2626);
+  pointer-events: none;
+}
+.successIcon { color: var(--ds-color-success, #16a34a); }
+
+/* Error / helper */
+.bottomRow { display: flex; justify-content: space-between; align-items: flex-start; min-height: 18px; }
+.error { margin: 0; font-size: 0.75rem; color: var(--ds-color-error, #dc2626); }
+.helper { margin: 0; font-size: 0.75rem; color: var(--ds-color-text-secondary, #64748b); }
+
+/* Char count */
+.charCount { font-size: 0.6875rem; color: var(--ds-color-text-muted, #94a3b8); flex-shrink: 0; }
+.charCountOver { color: var(--ds-color-error, #dc2626); font-weight: 600; }
+
+/* States — adjust child input border via CSS vars */
+.fieldError .inputWrapper > :first-child {
+  border-color: var(--ds-color-error, #dc2626) !important;
+  box-shadow: 0 0 0 3px rgba(220,38,38,.08);
+}
+.fieldValid .inputWrapper > :first-child {
+  border-color: var(--ds-color-success, #16a34a) !important;
+  box-shadow: 0 0 0 3px rgba(22,163,106,.08);
+}
+
+/* ── Dark ─── */
+[data-theme="dark"] .label { color: var(--ds-color-text, #f1f5f9); }

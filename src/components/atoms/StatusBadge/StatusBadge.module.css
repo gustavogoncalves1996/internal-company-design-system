@@ -1,0 +1,58 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  border-radius: var(--ds-radius-full, 9999px);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Sizes */
+.size_sm { padding: 2px 8px; font-size: 0.6875rem; }
+.size_md { padding: 4px 10px; font-size: 0.75rem; }
+.size_lg { padding: 6px 14px; font-size: 0.8125rem; }
+
+/* Dot */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.pulse {
+  animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+/* ── Status Variants ─── */
+.status_pending { background: #FEF3C7; color: #92400E; }
+.status_processing { background: #DBEAFE; color: #1E40AF; }
+.status_paid { background: #DCFCE7; color: #166534; }
+.status_shipped { background: #E0E7FF; color: #3730A3; }
+.status_delivered { background: #D1FAE5; color: #065F46; }
+.status_completed { background: #DCFCE7; color: #166534; }
+.status_cancelled { background: #FEE2E2; color: #991B1B; }
+.status_refunded { background: #F3F4F6; color: #374151; }
+.status_service_completed { background: #CCFBF1; color: #115E59; }
+.status_service_in_progress { background: #FEF3C7; color: #92400E; }
+.status_service_scheduled { background: #E0E7FF; color: #3730A3; }
+
+/* ── Dark Theme ─── */
+[data-theme="dark"] .status_pending { background: rgba(251,191,36,0.15); color: #FCD34D; }
+[data-theme="dark"] .status_processing { background: rgba(96,165,250,0.15); color: #93C5FD; }
+[data-theme="dark"] .status_paid { background: rgba(74,222,128,0.15); color: #86EFAC; }
+[data-theme="dark"] .status_shipped { background: rgba(129,140,248,0.15); color: #A5B4FC; }
+[data-theme="dark"] .status_delivered { background: rgba(52,211,153,0.15); color: #6EE7B7; }
+[data-theme="dark"] .status_completed { background: rgba(74,222,128,0.15); color: #86EFAC; }
+[data-theme="dark"] .status_cancelled { background: rgba(248,113,113,0.15); color: #FCA5A5; }
+[data-theme="dark"] .status_refunded { background: rgba(148,163,184,0.15); color: #CBD5E1; }
+[data-theme="dark"] .status_service_completed { background: rgba(45,212,191,0.15); color: #5EEAD4; }
+[data-theme="dark"] .status_service_in_progress { background: rgba(251,191,36,0.15); color: #FCD34D; }
+[data-theme="dark"] .status_service_scheduled { background: rgba(129,140,248,0.15); color: #A5B4FC; }

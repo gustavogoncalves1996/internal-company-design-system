@@ -1,0 +1,55 @@
+.chartContainer { width: 100%; }
+
+/* ── Bar Chart ─── */
+.barChart { display: flex; align-items: flex-end; gap: 8px; padding: 8px 0; }
+.barHorizontal { flex-direction: column; align-items: stretch; }
+.barGroup { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 4px; }
+.barHorizontal .barGroup { flex-direction: row; gap: 8px; }
+.barTrack { flex: 1; display: flex; align-items: flex-end; width: 100%; min-height: 4px; }
+.barHorizontal .barTrack { align-items: stretch; height: 24px; min-height: 24px; }
+.bar { width: 100%; transition: height .6s cubic-bezier(.4,0,.2,1), width .6s cubic-bezier(.4,0,.2,1); }
+.barAnimate { animation: barGrow .6s cubic-bezier(.4,0,.2,1) both; }
+@keyframes barGrow { from { height: 0; width: 0; } }
+.barValue { font-size: 0.6875rem; font-weight: 600; color: var(--ds-color-text, #0f172a); }
+.barLabel { font-size: 0.625rem; color: var(--ds-color-text-secondary, #64748b); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60px; }
+
+/* ── Line Chart ─── */
+.lineSvg { width: 100%; height: auto; }
+.lineAnimate { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: lineGrow 1.5s ease forwards; }
+@keyframes lineGrow { to { stroke-dashoffset: 0; } }
+
+/* ── Pie Chart ─── */
+.pieContainer { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.pieAnimate { opacity: 0; animation: pieFadeIn .4s ease forwards; }
+@keyframes pieFadeIn { to { opacity: 1; } }
+.donutCenter { font-size: 1.25rem; font-weight: 700; fill: var(--ds-color-text, #0f172a); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.legendItem { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--ds-color-text, #0f172a); }
+.legendDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legendLabel { flex: 1; }
+.legendValue { font-weight: 600; color: var(--ds-color-text-secondary, #64748b); }
+
+/* ── Stat Card ─── */
+.statCard { background: var(--ds-color-bg, #fff); border: 1px solid var(--ds-color-border, #e2e8f0); border-radius: var(--ds-radius-lg, 12px); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.statHeader { display: flex; justify-content: space-between; align-items: center; }
+.statTitle { font-size: 0.8125rem; color: var(--ds-color-text-secondary, #64748b); font-weight: 500; }
+.statIcon { color: var(--ds-color-text-muted, #94a3b8); }
+.statValue { font-size: 1.75rem; font-weight: 700; color: var(--ds-color-text, #0f172a); line-height: 1.2; }
+.statChange { font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 2px; }
+.statUp { color: var(--ds-color-success, #16a34a); }
+.statDown { color: var(--ds-color-error, #dc2626); }
+.changeLabel { font-weight: 400; color: var(--ds-color-text-secondary, #64748b); }
+.statChart { margin-top: 8px; }
+
+/* Skeleton */
+.statSkeleton { pointer-events: none; gap: 12px; }
+.skelLine { border-radius: 4px; background: var(--ds-color-border, #e2e8f0); }
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.3) 50%, transparent 100%); animation: chartShimmer 1.5s infinite; }
+@keyframes chartShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* ── Dark Theme ─── */
+[data-theme="dark"] .statCard { background: var(--ds-color-bg-subtle, #1e293b); border-color: var(--ds-color-border, #334155); }
+[data-theme="dark"] .statValue, [data-theme="dark"] .barValue, [data-theme="dark"] .legendItem, [data-theme="dark"] .donutCenter { color: var(--ds-color-text, #f1f5f9); }
+[data-theme="dark"] .skelLine { background: var(--ds-color-border, #334155); }
+[data-theme="dark"] .shimmer::after { background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%); }
