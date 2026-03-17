@@ -1,0 +1,58 @@
+.wrapper { font-family: 'Inter', sans-serif; width: 100%; }
+.disabled { opacity: 0.5; pointer-events: none; }
+
+.label { display: block; font-size: 0.8125rem; font-weight: 600; color: #374151; margin-bottom: 0.5rem; }
+
+.values { display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.75rem; }
+.valueTag {
+  font-size: 0.8125rem; font-weight: 600; color: #111827;
+  background: #F3F4F6; padding: 0.1875rem 0.5rem; border-radius: 0.25rem;
+}
+.valueSep { font-size: 0.75rem; color: #9CA3AF; }
+
+/* Slider container */
+.sliderWrap { position: relative; height: 2rem; display: flex; align-items: center; }
+
+.track {
+  position: absolute; left: 0; right: 0; height: 4px;
+  background: #E5E7EB; border-radius: 2px; pointer-events: none;
+}
+.trackFill {
+  position: absolute; height: 4px; background: #6366F1;
+  border-radius: 2px; pointer-events: none;
+}
+
+/* Native range inputs stacked */
+.thumb {
+  position: absolute; width: 100%; height: 0;
+  -webkit-appearance: none; appearance: none;
+  background: transparent; pointer-events: none; outline: none;
+}
+
+.thumb::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 1.125rem; height: 1.125rem; border-radius: 50%;
+  background: #6366F1; border: 2px solid #FFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  cursor: pointer; pointer-events: auto;
+  transition: transform 100ms, box-shadow 100ms;
+}
+.thumb::-webkit-slider-thumb:hover { transform: scale(1.15); box-shadow: 0 2px 8px rgba(99,102,241,.4); }
+.thumb:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(99,102,241,.35); }
+
+.thumb::-moz-range-thumb {
+  width: 1.125rem; height: 1.125rem; border-radius: 50%;
+  background: #6366F1; border: 2px solid #FFF;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  cursor: pointer; pointer-events: auto;
+}
+
+/* Ensure high thumb is on top */
+.thumbHigh { z-index: 1; }
+
+/* Dark */
+[data-theme="dark"] .label { color: #E5E7EB; }
+[data-theme="dark"] .valueTag { color: #F8FAFC; background: #1E293B; }
+[data-theme="dark"] .track { background: #334155; }
+[data-theme="dark"] .thumb::-webkit-slider-thumb { background: #818CF8; border-color: #0F172A; }
+[data-theme="dark"] .thumb::-moz-range-thumb { background: #818CF8; border-color: #0F172A; }

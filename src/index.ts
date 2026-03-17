@@ -40,6 +40,8 @@ export type { ThemeMode } from './theme/ThemeProvider';
 
 /* ---- Utils ---- */
 export { cn } from './utils/cn';
+export { formatPrice, getDiscountPercentage, currencySymbols } from './utils/currency';
+export type { PriceFormatOptions } from './utils/currency';
 
 /* ---- Hooks ---- */
 export { useMediaQuery, useBreakpoint } from './hooks/useMediaQuery';
@@ -63,6 +65,15 @@ export type { CheckboxProps } from './components/atoms/Checkbox';
 export { Skeleton } from './components/atoms/Skeleton';
 export type { SkeletonProps } from './components/atoms/Skeleton';
 
+export { StarRating } from './components/atoms/StarRating';
+export type { StarRatingProps } from './components/atoms/StarRating';
+
+export { RangeSlider } from './components/atoms/RangeSlider';
+export type { RangeSliderProps } from './components/atoms/RangeSlider';
+
+export { CategoryBadge } from './components/atoms/CategoryBadge';
+export type { CategoryBadgeProps } from './components/atoms/CategoryBadge';
+
 /* ---- Molecules ---- */
 export { Modal } from './components/molecules/Modal';
 export type { ModalProps } from './components/molecules/Modal';
@@ -79,6 +90,15 @@ export type { TabsProps, TabItem } from './components/molecules/Tabs';
 export { Dropdown } from './components/molecules/Dropdown';
 export type { DropdownProps, DropdownOption } from './components/molecules/Dropdown';
 
+export { SearchFilterBar } from './components/molecules/SearchFilterBar';
+export type { SearchFilterBarProps, SearchSuggestion, FilterCategory } from './components/molecules/SearchFilterBar';
+
+export { MarketplaceProductCard } from './components/molecules/MarketplaceProductCard';
+export type { MarketplaceProductCardProps } from './components/molecules/MarketplaceProductCard';
+
+export { MarketplaceServiceCard } from './components/molecules/MarketplaceServiceCard';
+export type { MarketplaceServiceCardProps } from './components/molecules/MarketplaceServiceCard';
+
 /* ---- Organisms ---- */
 export { Navbar } from './components/organisms/Navbar';
 export type { NavbarProps, NavItem as NavbarItem } from './components/organisms/Navbar';
@@ -92,6 +112,15 @@ export type { ContactFormProps, ContactFormField } from './components/organisms/
 export { Sidebar } from './components/organisms/Sidebar';
 export type { SidebarProps, SidebarItem, SidebarGroup } from './components/organisms/Sidebar';
 
+export { ProductGallery } from './components/organisms/ProductGallery';
+export type { ProductGalleryProps, GalleryMedia } from './components/organisms/ProductGallery';
+
+export { ReviewRatingSystem } from './components/organisms/ReviewRatingSystem';
+export type { ReviewRatingSystemProps, Review, ReviewDistribution } from './components/organisms/ReviewRatingSystem';
+
+export { VendorProfileBox } from './components/organisms/VendorProfileBox';
+export type { VendorProfileBoxProps, VendorProduct } from './components/organisms/VendorProfileBox';
+
 /* ---- Templates ---- */
 export { HeroSection } from './templates/HeroSection';
 export type { HeroSectionProps, HeroAction, HeroLayout } from './templates/HeroSection';
@@ -104,3 +133,17 @@ export type { FeatureGridProps, FeatureItem } from './templates/FeatureGrid';
 
 export { TestimonialsSlider } from './templates/TestimonialsSlider';
 export type { TestimonialsSliderProps, Testimonial } from './templates/TestimonialsSlider';
+
+export { ProductDetailPage } from './templates/ProductDetailPage';
+export type {
+  ProductDetailPageProps,
+  ProductVariant,
+  ProductTab,
+  RelatedProduct,
+} from './templates/ProductDetailPage';
+
+export { CheckoutStepper } from './templates/CheckoutStepper';
+export type { CheckoutStepperProps, CheckoutStep } from './templates/CheckoutStepper';
+
+export { EmptyStates } from './templates/EmptyStates';
+export type { EmptyStatesProps, EmptyStateVariant, EmptyStateAction } from './templates/EmptyStates';

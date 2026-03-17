@@ -1,0 +1,275 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6, 24px);
+}
+
+/* ── Steps Nav ──────────────────────────── */
+.stepsNav {
+  width: 100%;
+}
+
+.stepsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ── Horizontal ─────────────────────────── */
+.horizontal .stepsList {
+  flex-direction: row;
+}
+
+.horizontal .stepItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.horizontal .connector {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border, #e2e8f0);
+  margin: 0 var(--spacing-2, 8px);
+  transition: background 0.3s ease;
+}
+
+.horizontal .connectorActive {
+  background: var(--color-primary, #3b82f6);
+}
+
+/* ── Vertical ───────────────────────────── */
+.vertical .stepsList {
+  flex-direction: column;
+}
+
+.vertical .stepItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.vertical .connector {
+  width: 2px;
+  height: 32px;
+  background: var(--color-border, #e2e8f0);
+  margin: var(--spacing-1, 4px) 0;
+  margin-left: 19px;
+  transition: background 0.3s ease;
+}
+
+.vertical .connectorActive {
+  background: var(--color-primary, #3b82f6);
+}
+
+/* ── Step Button ────────────────────────── */
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2, 8px);
+  border: none;
+  background: transparent;
+  cursor: default;
+  padding: var(--spacing-1, 4px);
+  border-radius: var(--radius-md, 8px);
+  transition: background 0.15s ease;
+}
+
+.stepClickable {
+  cursor: pointer;
+}
+
+.stepClickable:hover {
+  background: var(--color-surface-hover, #f8fafc);
+}
+
+.stepButton:focus-visible {
+  outline: 2px solid var(--color-primary, #3b82f6);
+  outline-offset: 2px;
+}
+
+/* ── Step Indicator ─────────────────────── */
+.stepIndicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-bold, 700);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  border: 2px solid var(--color-border, #e2e8f0);
+  background: transparent;
+  color: var(--color-text-secondary, #64748b);
+}
+
+/* Status: completed */
+.step_completed .stepIndicator {
+  background: var(--color-primary, #3b82f6);
+  border-color: var(--color-primary, #3b82f6);
+  color: #ffffff;
+}
+
+/* Status: active */
+.step_active .stepIndicator {
+  border-color: var(--color-primary, #3b82f6);
+  color: var(--color-primary, #3b82f6);
+  background: transparent;
+}
+
+/* Status: upcoming */
+.step_upcoming .stepIndicator {
+  border-color: var(--color-border, #e2e8f0);
+  color: var(--color-text-secondary, #64748b);
+  background: transparent;
+}
+
+.stepNumber {
+  line-height: 1;
+}
+
+/* ── Step Text ──────────────────────────── */
+.stepText {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.stepLabel {
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text, #1e293b);
+}
+
+.step_upcoming .stepLabel {
+  color: var(--color-text-secondary, #64748b);
+}
+
+.step_active .stepLabel {
+  color: var(--color-primary, #3b82f6);
+}
+
+.stepDescription {
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-text-secondary, #64748b);
+}
+
+/* Hide text on small screens for horizontal */
+@media (max-width: 599px) {
+  .horizontal .stepText {
+    display: none;
+  }
+}
+
+/* ── Content ────────────────────────────── */
+.content {
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--spacing-6, 24px);
+}
+
+/* ── Dark Theme ─────────────────────────── */
+[data-theme="dark"] .stepLabel {
+  color: var(--color-text-dark, #f1f5f9);
+}
+
+[data-theme="dark"] .step_upcoming .stepLabel {
+  color: var(--color-text-secondary-dark, #94a3b8);
+}
+
+[data-theme="dark"] .stepDescription {
+  color: var(--color-text-secondary-dark, #94a3b8);
+}
+
+[data-theme="dark"] .stepIndicator {
+  border-color: var(--color-border-dark, #334155);
+  color: var(--color-text-secondary-dark, #94a3b8);
+}
+
+[data-theme="dark"] .step_upcoming .stepIndicator {
+  border-color: var(--color-border-dark, #334155);
+  color: var(--color-text-secondary-dark, #94a3b8);
+}
+
+[data-theme="dark"] .connector {
+  background: var(--color-border-dark, #334155);
+}
+
+[data-theme="dark"] .content {
+  background: var(--color-surface-dark, #1e293b);
+  border-color: var(--color-border-dark, #334155);
+}
+
+[data-theme="dark"] .stepClickable:hover {
+  background: var(--color-surface-hover-dark, #334155);
+}
+
+/* ── Skeleton ───────────────────────────── */
+.skeleton {
+  pointer-events: none;
+}
+
+.skeletonSteps {
+  display: flex;
+  gap: var(--spacing-4, 16px);
+  justify-content: space-between;
+}
+
+.skeletonStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2, 8px);
+}
+
+.skeletonCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-border, #e2e8f0);
+}
+
+.skeletonLabel {
+  width: 64px;
+  height: 12px;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-border, #e2e8f0);
+}
+
+.skeletonContent {
+  height: 200px;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-border, #e2e8f0);
+}
+
+[data-theme="dark"] .skeletonCircle,
+[data-theme="dark"] .skeletonLabel,
+[data-theme="dark"] .skeletonContent {
+  background: var(--color-border-dark, #334155);
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.3) 50%, transparent 100%);
+  animation: stepShimmer 1.5s infinite;
+}
+
+[data-theme="dark"] .shimmer::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);
+}
+
+@keyframes stepShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

@@ -1,0 +1,48 @@
+.badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-family: 'Inter', sans-serif; font-weight: 600;
+  border-radius: 9999px; border: none; white-space: nowrap;
+  line-height: 1;
+}
+
+/* Sizes */
+.size_sm { font-size: 0.6875rem; padding: 0.1875rem 0.5rem; }
+.size_md { font-size: 0.75rem; padding: 0.25rem 0.625rem; }
+.size_lg { font-size: 0.8125rem; padding: 0.3125rem 0.75rem; }
+
+/* Variants */
+.variant_product     { background: #EEF2FF; color: #4F46E5; }
+.variant_in-person   { background: #FEF3C7; color: #92400E; }
+.variant_online      { background: #CCFBF1; color: #0F766E; }
+.variant_free-shipping { background: #D1FAE5; color: #065F46; }
+.variant_featured    { background: #FDE68A; color: #78350F; }
+.variant_new         { background: #DBEAFE; color: #1E40AF; }
+.variant_sale        { background: #FEE2E2; color: #B91C1C; }
+.variant_custom      { background: #F3F4F6; color: #374151; }
+
+/* Interactive */
+.interactive { cursor: pointer; transition: filter 150ms; }
+.interactive:hover { filter: brightness(0.95); }
+.interactive:focus-visible { outline: 2px solid #6366F1; outline-offset: 2px; }
+
+/* Icon */
+.icon { display: flex; align-items: center; flex-shrink: 0; }
+.icon > svg { width: 0.875em; height: 0.875em; }
+
+/* Remove button */
+.removeBtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 0.125rem; padding: 0; border: none; background: none;
+  color: inherit; opacity: 0.6; cursor: pointer; font-size: 1em; line-height: 1;
+}
+.removeBtn:hover { opacity: 1; }
+
+/* Dark */
+[data-theme="dark"] .variant_product     { background: rgba(79,70,229,.15); color: #A5B4FC; }
+[data-theme="dark"] .variant_in-person   { background: rgba(146,64,14,.15); color: #FCD34D; }
+[data-theme="dark"] .variant_online      { background: rgba(15,118,110,.15); color: #5EEAD4; }
+[data-theme="dark"] .variant_free-shipping { background: rgba(6,95,70,.15); color: #6EE7B7; }
+[data-theme="dark"] .variant_featured    { background: rgba(120,53,15,.15); color: #FDE68A; }
+[data-theme="dark"] .variant_new         { background: rgba(30,64,175,.15); color: #93C5FD; }
+[data-theme="dark"] .variant_sale        { background: rgba(185,28,28,.15); color: #FCA5A5; }
+[data-theme="dark"] .variant_custom      { background: #1E293B; color: #CBD5E1; }
