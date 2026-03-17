@@ -1,0 +1,77 @@
+.tabs { font-family: 'Inter', sans-serif; }
+
+.tabList {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabList::-webkit-scrollbar { display: none; }
+
+.fullWidth .tab { flex: 1; }
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6B7280;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 150ms ease;
+  position: relative;
+}
+.tab:hover:not(.disabled) { color: #111827; }
+.tab:focus-visible { outline: 2px solid #6366F1; outline-offset: -2px; border-radius: 0.25rem; }
+.tab.disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Underline variant */
+.variant-underline { border-bottom: 2px solid #E5E7EB; }
+.variant-underline .tab { margin-bottom: -2px; border-bottom: 2px solid transparent; }
+.variant-underline .tab.active { color: #6366F1; border-bottom-color: #6366F1; }
+
+/* Pills variant */
+.variant-pills { gap: 0.375rem; background: #F3F4F6; padding: 0.25rem; border-radius: 0.5rem; }
+.variant-pills .tab { border-radius: 0.375rem; padding: 0.5rem 0.875rem; }
+.variant-pills .tab.active { background: #FFFFFF; color: #111827; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+/* Enclosed variant */
+.variant-enclosed { border-bottom: 1px solid #E5E7EB; }
+.variant-enclosed .tab {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 0.5rem 0.5rem 0 0;
+  margin-bottom: -1px;
+}
+.variant-enclosed .tab.active {
+  background: #FFFFFF;
+  border-color: #E5E7EB;
+  color: #111827;
+}
+
+.tabIcon { display: flex; width: 1rem; height: 1rem; }
+.tabBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: #EEF2FF;
+  color: #6366F1;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 9999px;
+}
+
+.panel { padding: 1.25rem 0; }
+
+/* Dark */
+[data-theme="dark"] .tab { color: #94A3B8; }
+[data-theme="dark"] .tab:hover:not(.disabled) { color: #F8FAFC; }
+[data-theme="dark"] .variant-underline { border-color: #334155; }
+[data-theme="dark"] .variant-underline .tab.active { color: #818CF8; border-bottom-color: #818CF8; }
+[data-theme="dark"] .variant-pills { background: #1E293B; }
+[data-theme="dark"] .variant-pills .tab.active { background: #334155; color: #F8FAFC; }
+[data-theme="dark"] .variant-enclosed { border-color: #334155; }
+[data-theme="dark"] .variant-enclosed .tab.active { background: #0F172A; border-color: #334155; color: #F8FAFC; }

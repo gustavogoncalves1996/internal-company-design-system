@@ -1,0 +1,26 @@
+/**
+ * @fileoverview Utility for combining CSS class names.
+ * A minimal classnames/clsx alternative, zero-dependency.
+ *
+ * @example
+ * ```ts
+ * cn('btn', isActive && 'btn--active', size === 'lg' && 'btn--lg')
+ * // => "btn btn--active btn--lg"
+ * ```
+ */
+
+type ClassValue = string | number | boolean | undefined | null | ClassValue[];
+
+export function cn(...inputs: ClassValue[]): string {
+  const classes: string[] = [];
+  for (const input of inputs) {
+    if (!input) continue;
+    if (typeof input === 'string' || typeof input === 'number') {
+      classes.push(String(input));
+    } else if (Array.isArray(input)) {
+      const nested = cn(...input);
+      if (nested) classes.push(nested);
+    }
+  }
+  return classes.join(' ');
+}
