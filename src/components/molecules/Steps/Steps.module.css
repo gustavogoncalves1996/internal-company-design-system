@@ -1,0 +1,61 @@
+.steps { width: 100%; }
+.list { display: flex; list-style: none; margin: 0; padding: 0; }
+
+.horizontal .list { flex-direction: row; }
+.vertical .list   { flex-direction: column; }
+
+.item { display: flex; align-items: flex-start; position: relative; flex: 1; }
+.vertical .item { flex-direction: row; padding-bottom: 24px; }
+.vertical .item:last-child { padding-bottom: 0; }
+
+.indicator {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-weight: 600; flex-shrink: 0;
+  border: 2px solid var(--ds-color-border, #e2e8f0);
+  background: var(--ds-color-bg, #fff);
+  color: var(--ds-color-text-muted, #94a3b8);
+  transition: all 0.2s;
+}
+
+.sm .indicator { width: 28px; height: 28px; font-size: 0.75rem; }
+.md .indicator { width: 36px; height: 36px; font-size: 0.875rem; }
+
+.check { width: 60%; height: 60%; }
+
+.active .indicator {
+  border-color: var(--ds-color-primary, #2563eb);
+  background: var(--ds-color-primary, #2563eb);
+  color: #fff;
+}
+.completed .indicator {
+  border-color: var(--ds-color-primary, #2563eb);
+  background: var(--ds-color-primary, #2563eb);
+  color: #fff;
+}
+.pending .indicator { opacity: 0.6; }
+
+.content { margin-left: 8px; display: flex; flex-direction: column; }
+.label { font-weight: 500; color: var(--ds-color-text, #0f172a); font-size: 0.875rem; }
+.description { color: var(--ds-color-text-muted, #64748b); font-size: 0.75rem; margin-top: 2px; }
+
+.active .label { color: var(--ds-color-primary, #2563eb); }
+
+/* Connector line */
+.connector {
+  flex: 1; height: 2px; align-self: center;
+  background: var(--ds-color-border, #e2e8f0);
+  margin: 0 8px;
+}
+.completed .connector { background: var(--ds-color-primary, #2563eb); }
+
+.vertical .connector {
+  position: absolute; left: 17px; top: 38px;
+  width: 2px; height: calc(100% - 38px);
+  margin: 0;
+}
+.vertical.sm .connector { left: 13px; top: 30px; height: calc(100% - 30px); }
+
+[data-theme="dark"] .label { color: var(--ds-color-text, #f1f5f9); }
+[data-theme="dark"] .indicator { background: var(--ds-color-bg, #0f172a); }
+[data-theme="dark"] .active .indicator,
+[data-theme="dark"] .completed .indicator { background: var(--ds-color-primary, #2563eb); }

@@ -29,3 +29,12 @@ export {
   transitions,
   typography,
 } from './base';
+
+export { elevation, semanticFeedback, typeScale } from './elevation';
+export type {
+  ElevationTokens,
+  SemanticFeedbackTokens,
+  SemanticFeedbackPalette,
+  TypeScale,
+  TypeScaleEntry,
+} from './elevation';

@@ -17,7 +17,7 @@
  * ```
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { cn } from '../../../utils/cn';
 import styles from './Accordion.module.css';
@@ -42,6 +42,7 @@ export const Accordion: React.FC<AccordionProps> = ({
   className,
 }) => {
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set(defaultOpenIndex));
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const toggle = useCallback(
     (index: number) => {
@@ -58,6 +59,44 @@ export const Accordion: React.FC<AccordionProps> = ({
     [allowMultiple]
   );
 
+  const focusTrigger = (index: number) => {
+    triggerRefs.current[index]?.focus();
+  };
+
+  const getEnabledIndices = () =>
+    items.map((_, i) => i).filter((i) => !items[i].disabled);
+
+  const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const enabled = getEnabledIndices();
+    const currentPos = enabled.indexOf(index);
+    if (currentPos === -1) return;
+
+    switch (e.key) {
+      case 'ArrowDown': {
+        e.preventDefault();
+        const next = enabled[(currentPos + 1) % enabled.length];
+        focusTrigger(next);
+        break;
+      }
+      case 'ArrowUp': {
+        e.preventDefault();
+        const prev = enabled[(currentPos - 1 + enabled.length) % enabled.length];
+        focusTrigger(prev);
+        break;
+      }
+      case 'Home': {
+        e.preventDefault();
+        focusTrigger(enabled[0]);
+        break;
+      }
+      case 'End': {
+        e.preventDefault();
+        focusTrigger(enabled[enabled.length - 1]);
+        break;
+      }
+    }
+  };
+
   return (
     <div className={cn(styles.accordion, className)}>
       {items.map((item, index) => {
@@ -69,8 +108,10 @@ export const Accordion: React.FC<AccordionProps> = ({
           <div key={index} className={cn(styles.item, isOpen && styles.open)}>
             <button
               id={triggerId}
+              ref={(el) => { triggerRefs.current[index] = el; }}
               className={styles.trigger}
               onClick={() => !item.disabled && toggle(index)}
+              onKeyDown={(e) => handleKeyDown(e, index)}
               aria-expanded={isOpen}
               aria-controls={id}
               aria-disabled={item.disabled || undefined}

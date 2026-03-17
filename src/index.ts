@@ -18,6 +18,9 @@ export {
   typography,
   lightColors,
   darkColors,
+  elevation,
+  semanticFeedback,
+  typeScale,
 } from './tokens';
 export type {
   DesignTokens,
@@ -32,6 +35,10 @@ export type {
   BreakpointTokens,
   ZIndexTokens,
   TransitionTokens,
+  ElevationTokens,
+  SemanticFeedbackTokens,
+  TypeScale,
+  TypeScaleEntry,
 } from './tokens';
 
 /* ---- Theme ---- */
@@ -55,6 +62,12 @@ export type { PriceFormatOptions } from './utils/currency';
 
 /* ---- Hooks ---- */
 export { useMediaQuery, useBreakpoint } from './hooks/useMediaQuery';
+export { useCart } from './hooks/useCart';
+export type { CartItem, UseCartOptions, UseCartReturn } from './hooks/useCart';
+export { useMarketplaceFilters } from './hooks/useMarketplaceFilters';
+export type { UseMarketplaceFiltersOptions, MarketplaceFilterDefs, ActiveFilters } from './hooks/useMarketplaceFilters';
+export { useCurrency } from './hooks/useCurrency';
+export type { UseCurrencyOptions, UseCurrencyReturn } from './hooks/useCurrency';
 
 /* ---- Atoms ---- */
 export { Button } from './components/atoms/Button';
@@ -87,6 +100,45 @@ export type { CategoryBadgeProps } from './components/atoms/CategoryBadge';
 export { StatusBadge } from './components/atoms/StatusBadge';
 export type { StatusBadgeProps, OrderStatus } from './components/atoms/StatusBadge';
 
+export { Heading } from './components/atoms/Heading';
+export type { HeadingProps } from './components/atoms/Heading';
+
+export { Text } from './components/atoms/Text';
+export type { TextProps } from './components/atoms/Text';
+
+export { VisuallyHidden } from './components/atoms/VisuallyHidden';
+export type { VisuallyHiddenProps } from './components/atoms/VisuallyHidden';
+
+export { Textarea } from './components/atoms/Textarea';
+export type { TextareaProps } from './components/atoms/Textarea';
+
+export { Switch } from './components/atoms/Switch';
+export type { SwitchProps } from './components/atoms/Switch';
+
+export { RadioGroup, RadioButton } from './components/atoms/RadioGroup';
+export type { RadioGroupProps, RadioButtonProps } from './components/atoms/RadioGroup';
+
+export { Label } from './components/atoms/Label';
+export type { LabelProps } from './components/atoms/Label';
+
+export { Avatar, AvatarGroup } from './components/atoms/Avatar';
+export type { AvatarProps, AvatarGroupProps } from './components/atoms/Avatar';
+
+export { Divider } from './components/atoms/Divider';
+export type { DividerProps } from './components/atoms/Divider';
+
+export { Spinner } from './components/atoms/Spinner';
+export type { SpinnerProps } from './components/atoms/Spinner';
+
+export { Kbd } from './components/atoms/Kbd';
+export type { KbdProps } from './components/atoms/Kbd';
+
+export { Icon } from './components/atoms/Icon';
+export type { IconProps } from './components/atoms/Icon';
+
+export { FileUploaderButton } from './components/atoms/FileUploaderButton';
+export type { FileUploaderButtonProps } from './components/atoms/FileUploaderButton';
+
 /* ---- Molecules ---- */
 export { Modal } from './components/molecules/Modal';
 export type { ModalProps } from './components/molecules/Modal';
@@ -117,6 +169,33 @@ export type { ConfirmationModalProps, ConfirmationVariant } from './components/m
 
 export { FormField } from './components/molecules/FormField';
 export type { FormFieldProps } from './components/molecules/FormField';
+
+export { Pagination } from './components/molecules/Pagination';
+export type { PaginationProps } from './components/molecules/Pagination';
+
+export { Breadcrumbs } from './components/molecules/Breadcrumbs';
+export type { BreadcrumbsProps, BreadcrumbItem } from './components/molecules/Breadcrumbs';
+
+export { Steps } from './components/molecules/Steps';
+export type { StepsProps, StepItem } from './components/molecules/Steps';
+
+export { FormControl } from './components/molecules/FormControl';
+export type { FormControlProps } from './components/molecules/FormControl';
+
+export { SearchInput } from './components/molecules/SearchInput';
+export type { SearchInputProps } from './components/molecules/SearchInput';
+
+export { Alert } from './components/molecules/Alert';
+export type { AlertProps } from './components/molecules/Alert';
+
+export { Popover } from './components/molecules/Popover';
+export type { PopoverProps } from './components/molecules/Popover';
+
+export { Statistic } from './components/molecules/Statistic';
+export type { StatisticProps } from './components/molecules/Statistic';
+
+export { VideoPlayer } from './components/molecules/VideoPlayer';
+export type { VideoPlayerProps } from './components/molecules/VideoPlayer';
 
 /* ---- Organisms ---- */
 export { Navbar } from './components/organisms/Navbar';
@@ -203,3 +282,25 @@ export type { CheckoutStepperProps, CheckoutStep } from './templates/CheckoutSte
 
 export { EmptyStates } from './templates/EmptyStates';
 export type { EmptyStatesProps, EmptyStateVariant, EmptyStateAction } from './templates/EmptyStates';
+
+export { ProductDetailsTemplate } from './templates/ProductDetailsTemplate';
+export type {
+  ProductDetailsTemplateProps,
+  ProductImage,
+  ProductVariantGroup,
+  ProductVariantOption,
+  ProductSpec,
+  ProductReviewSummary,
+} from './templates/ProductDetailsTemplate';
+
+export { SearchListingTemplate } from './templates/SearchListingTemplate';
+export type {
+  SearchListingTemplateProps,
+  SearchProduct,
+  FilterGroup,
+  FilterOption,
+  SortOption,
+} from './templates/SearchListingTemplate';
+
+export { CheckoutTemplate } from './templates/CheckoutTemplate';
+export type { CheckoutTemplateProps, CheckoutItem, CheckoutStepDef } from './templates/CheckoutTemplate';

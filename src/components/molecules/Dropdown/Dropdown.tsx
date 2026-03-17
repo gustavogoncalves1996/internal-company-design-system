@@ -68,8 +68,11 @@ export const Dropdown: React.FC<DropdownProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [internalValue, setInternalValue] = useState(defaultValue || '');
   const [search, setSearch] = useState('');
+  const [focusedIndex, setFocusedIndex] = useState(-1);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const value = controlledValue !== undefined ? controlledValue : internalValue;
   const selectedOption = options.find((o) => o.value === value);
@@ -84,6 +87,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
       onChange?.(val);
       setIsOpen(false);
       setSearch('');
+      setFocusedIndex(-1);
+      triggerRef.current?.focus();
     },
     [onChange]
   );
@@ -94,32 +99,119 @@ export const Dropdown: React.FC<DropdownProps> = ({
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
         setIsOpen(false);
         setSearch('');
+        setFocusedIndex(-1);
       }
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  // Focus search on open
+  // Focus search on open, or first option
   useEffect(() => {
     if (isOpen && searchable && searchRef.current) {
       searchRef.current.focus();
+    } else if (isOpen && !searchable) {
+      // Focus the selected option or the first one
+      const idx = filteredOptions.findIndex((o) => o.value === value);
+      const initial = idx >= 0 ? idx : 0;
+      setFocusedIndex(initial);
     }
   }, [isOpen, searchable]);
+
+  // Scroll focused option into view
+  useEffect(() => {
+    if (focusedIndex >= 0 && optionRefs.current[focusedIndex]) {
+      optionRefs.current[focusedIndex]?.focus();
+    }
+  }, [focusedIndex]);
+
+  // Find next non-disabled index
+  const findNextIndex = (current: number, direction: 1 | -1): number => {
+    let next = current + direction;
+    while (next >= 0 && next < filteredOptions.length) {
+      if (!filteredOptions[next].disabled) return next;
+      next += direction;
+    }
+    return current;
+  };
+
+  // Keyboard handler for listbox
+  const handleListboxKeyDown = (e: React.KeyboardEvent) => {
+    switch (e.key) {
+      case 'ArrowDown': {
+        e.preventDefault();
+        setFocusedIndex((i) => findNextIndex(i, 1));
+        break;
+      }
+      case 'ArrowUp': {
+        e.preventDefault();
+        setFocusedIndex((i) => findNextIndex(i, -1));
+        break;
+      }
+      case 'Home': {
+        e.preventDefault();
+        const first = filteredOptions.findIndex((o) => !o.disabled);
+        if (first >= 0) setFocusedIndex(first);
+        break;
+      }
+      case 'End': {
+        e.preventDefault();
+        for (let i = filteredOptions.length - 1; i >= 0; i--) {
+          if (!filteredOptions[i].disabled) { setFocusedIndex(i); break; }
+        }
+        break;
+      }
+      case 'Enter':
+      case ' ': {
+        e.preventDefault();
+        const opt = filteredOptions[focusedIndex];
+        if (opt && !opt.disabled) handleSelect(opt.value);
+        break;
+      }
+      case 'Escape': {
+        e.preventDefault();
+        setIsOpen(false);
+        setSearch('');
+        setFocusedIndex(-1);
+        triggerRef.current?.focus();
+        break;
+      }
+      case 'Tab': {
+        setIsOpen(false);
+        setSearch('');
+        setFocusedIndex(-1);
+        break;
+      }
+    }
+  };
+
+  // Keyboard handler for trigger button
+  const handleTriggerKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setIsOpen(true);
+    }
+  };
+
+  const listboxId = `${id}-listbox`;
+  const activeDescendant = focusedIndex >= 0 ? `${id}-option-${focusedIndex}` : undefined;
 
   return (
     <div
       ref={wrapperRef}
       className={cn(styles.wrapper, fullWidth && styles.fullWidth, className)}
     >
-      {label && <label className={styles.label}>{label}</label>}
+      {label && <label id={`${id}-label`} className={styles.label}>{label}</label>}
       <button
+        ref={triggerRef}
         type="button"
         className={cn(styles.trigger, error && styles.error, disabled && styles.disabled)}
         onClick={() => !disabled && setIsOpen(!isOpen)}
+        onKeyDown={handleTriggerKeyDown}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-labelledby={label ? `${id}-label` : undefined}
+        aria-controls={isOpen ? listboxId : undefined}
         disabled={disabled}
       >
         <span className={selectedOption ? styles.value : styles.placeholder}>
@@ -133,7 +225,13 @@ export const Dropdown: React.FC<DropdownProps> = ({
         </svg>
       </button>
       {isOpen && (
-        <div className={styles.listbox} role="listbox">
+        <div
+          id={listboxId}
+          className={styles.listbox}
+          role="listbox"
+          aria-activedescendant={activeDescendant}
+          onKeyDown={handleListboxKeyDown}
+        >
           {searchable && (
             <div className={styles.searchWrapper}>
               <input
@@ -141,7 +239,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 className={styles.searchInput}
                 placeholder="Search..."
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => { setSearch(e.target.value); setFocusedIndex(0); }}
+                onKeyDown={handleListboxKeyDown}
                 aria-label="Search options"
               />
             </div>
@@ -149,19 +248,24 @@ export const Dropdown: React.FC<DropdownProps> = ({
           {filteredOptions.length === 0 && (
             <div className={styles.empty}>No results found</div>
           )}
-          {filteredOptions.map((opt) => (
+          {filteredOptions.map((opt, idx) => (
             <button
               key={opt.value}
+              ref={(el) => { optionRefs.current[idx] = el; }}
+              id={`${id}-option-${idx}`}
               type="button"
               role="option"
               aria-selected={opt.value === value}
               className={cn(
                 styles.option,
                 opt.value === value && styles.selected,
+                idx === focusedIndex && styles.focused,
                 opt.disabled && styles.optionDisabled
               )}
               onClick={() => !opt.disabled && handleSelect(opt.value)}
+              onMouseEnter={() => setFocusedIndex(idx)}
               disabled={opt.disabled}
+              tabIndex={-1}
             >
               {opt.label}
               {opt.value === value && (

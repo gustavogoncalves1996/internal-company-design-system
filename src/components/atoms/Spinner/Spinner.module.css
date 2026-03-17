@@ -1,0 +1,18 @@
+.spinner { display: inline-flex; align-items: center; justify-content: center; }
+.svg { animation: spin 0.75s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.track { opacity: 0.2; }
+.arc   { opacity: 1; }
+
+.size-xs { width: 14px; height: 14px; }
+.size-sm { width: 18px; height: 18px; }
+.size-md { width: 24px; height: 24px; }
+.size-lg { width: 32px; height: 32px; }
+.size-xl { width: 48px; height: 48px; }
+
+.primary   { color: var(--ds-color-primary, #2563eb); }
+.secondary { color: var(--ds-color-secondary, #6366f1); }
+.white     { color: #fff; }
+.current   { color: currentColor; }

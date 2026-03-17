@@ -1,0 +1,19 @@
+.kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, monospace;
+  background: var(--ds-color-bg-muted, #f1f5f9);
+  color: var(--ds-color-text, #0f172a);
+  border: 1px solid var(--ds-color-border, #e2e8f0);
+  border-bottom-width: 2px;
+  border-radius: var(--ds-radius-sm, 4px);
+  white-space: nowrap;
+  line-height: 1;
+}
+.sm { padding: 1px 4px; font-size: 0.6875rem; min-width: 18px; min-height: 18px; }
+.md { padding: 2px 6px; font-size: 0.75rem;   min-width: 22px; min-height: 22px; }
+
+[data-theme="dark"] .kbd {
+  background: var(--ds-color-bg-muted, #1e293b);
+  color: var(--ds-color-text, #f1f5f9);
+  border-color: var(--ds-color-border, #334155);
+}

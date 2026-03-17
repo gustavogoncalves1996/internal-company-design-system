@@ -1,0 +1,20 @@
+.formControl { display: flex; flex-direction: column; gap: 4px; }
+
+.label {
+  font-size: 0.875rem; font-weight: 500;
+  color: var(--ds-color-text, #0f172a);
+}
+.required { color: var(--ds-color-error, #ef4444); }
+
+.inputWrapper { width: 100%; }
+
+.error {
+  font-size: 0.75rem; margin: 0;
+  color: var(--ds-color-error, #ef4444);
+}
+.helper {
+  font-size: 0.75rem; margin: 0;
+  color: var(--ds-color-text-muted, #64748b);
+}
+
+[data-theme="dark"] .label { color: var(--ds-color-text, #f1f5f9); }

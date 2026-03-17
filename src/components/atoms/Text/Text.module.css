@@ -1,0 +1,25 @@
+.text { margin: 0; font-family: var(--ds-font-sans, 'Inter', sans-serif); color: var(--ds-color-text, #0f172a); }
+
+.text-xl { font-size: 1.25rem; line-height: 1.5; }
+.text-lg { font-size: 1.125rem; line-height: 1.55; }
+.text-md { font-size: 1rem; line-height: 1.5; }
+.text-sm { font-size: 0.875rem; line-height: 1.45; }
+.text-xs { font-size: 0.75rem; line-height: 1.4; }
+
+.weight-thin     { font-weight: 100; }
+.weight-light    { font-weight: 300; }
+.weight-normal   { font-weight: 400; }
+.weight-medium   { font-weight: 500; }
+.weight-semibold { font-weight: 600; }
+.weight-bold     { font-weight: 700; }
+
+.align-left    { text-align: left; }
+.align-center  { text-align: center; }
+.align-right   { text-align: right; }
+.align-justify { text-align: justify; }
+
+.muted { color: var(--ds-color-text-secondary, #64748b); }
+.truncate { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+
+[data-theme="dark"] .text { color: var(--ds-color-text, #f1f5f9); }
+[data-theme="dark"] .muted { color: var(--ds-color-text-secondary, #94a3b8); }

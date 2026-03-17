@@ -47,6 +47,7 @@
   transition: background 100ms;
 }
 .option:hover { background: #F9FAFB; }
+.option.focused { background: #F3F4F6; outline: 2px solid var(--ds-color-primary, #6366F1); outline-offset: -2px; }
 .option.selected { color: #6366F1; font-weight: 500; }
 .option.optionDisabled { opacity: 0.4; cursor: not-allowed; }
 

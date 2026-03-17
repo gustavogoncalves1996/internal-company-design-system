@@ -1,0 +1,7 @@
+.label { display: inline-flex; align-items: center; gap: 2px; font-weight: 500; color: var(--ds-color-text, #0f172a); cursor: pointer; }
+.size-sm { font-size: 0.75rem; }
+.size-md { font-size: 0.875rem; }
+.size-lg { font-size: 1rem; }
+.asterisk { color: var(--ds-color-error, #dc2626); }
+.disabled { opacity: .5; cursor: not-allowed; }
+[data-theme="dark"] .label { color: var(--ds-color-text, #f1f5f9); }

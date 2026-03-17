@@ -1,0 +1,24 @@
+.statistic { display: flex; flex-direction: column; }
+
+.label {
+  color: var(--ds-color-text-muted, #64748b);
+  font-weight: 500;
+}
+
+.valueRow { display: flex; align-items: baseline; gap: 4px; }
+
+.value { font-weight: 700; color: var(--ds-color-text, #0f172a); }
+.prefix, .suffix { color: var(--ds-color-text-muted, #64748b); }
+
+.sm .label  { font-size: 0.75rem; }
+.sm .value  { font-size: 1.25rem; }
+.md .label  { font-size: 0.875rem; }
+.md .value  { font-size: 1.875rem; }
+.lg .label  { font-size: 1rem; }
+.lg .value  { font-size: 2.5rem; }
+
+.trend { font-size: 0.8125rem; font-weight: 500; margin-top: 2px; }
+.trend-up   { color: #16a34a; }
+.trend-down { color: #dc2626; }
+
+[data-theme="dark"] .value { color: var(--ds-color-text, #f1f5f9); }
