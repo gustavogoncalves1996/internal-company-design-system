@@ -55,6 +55,22 @@ export type {
   MultiTenantProviderProps,
 } from './theme';
 
+// Visual Themes — 10 aesthetic styles
+export {
+  themeMinimalista,
+  themeBrutalista,
+  themeParallaxMotion,
+  themeNeomorfismo,
+  themeTipografico,
+  themeDarkPremium,
+  themeHandDrawn,
+  themeRetroSynthwave,
+  theme3DImersivo,
+  themeEditorial,
+  visualThemes,
+  visualThemeList,
+} from './theme';
+
 /* ---- Utils ---- */
 export { cn } from './utils/cn';
 export { formatPrice, getDiscountPercentage, currencySymbols } from './utils/currency';

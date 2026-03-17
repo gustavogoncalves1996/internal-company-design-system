@@ -11,3 +11,19 @@ export type {
   TenantRadius,
   TenantShadows,
 } from './MultiTenantProvider';
+
+// Visual Themes — 10 aesthetic styles
+export {
+  themeMinimalista,
+  themeBrutalista,
+  themeParallaxMotion,
+  themeNeomorfismo,
+  themeTipografico,
+  themeDarkPremium,
+  themeHandDrawn,
+  themeRetroSynthwave,
+  theme3DImersivo,
+  themeEditorial,
+  visualThemes,
+  visualThemeList,
+} from './themeConfig';
